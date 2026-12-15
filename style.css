@@ -1,0 +1,342 @@
+
+/* KULTMAG — фірмове оформлення */
+
+:root {
+  --blue-dark: #07347D;
+  --blue: #1261C9;
+  --blue-light: #EAF2FF;
+  --gold: #F5C928;
+  --white: #FFFFFF;
+  --background: #F5F7FB;
+  --text: #24344B;
+  --muted: #78869A;
+  --border: #E2E8F0;
+  --radius: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  font-size: 15px;
+}
+
+button, input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* Верхня панель */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  min-height: 65px;
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--blue-dark);
+  box-shadow: 0 3px 12px #001b4930;
+}
+
+.logo {
+  color: var(--white);
+  text-decoration: none;
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+}
+
+.header-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.header-actions button {
+  border: 1px solid #ffffff55;
+  border-radius: 10px;
+  background: transparent;
+  color: white;
+  padding: 8px 12px;
+  font-size: 20px;
+}
+
+#cartCount {
+  color: var(--gold);
+  font-size: 13px;
+  font-weight: bold;
+}
+
+/* Основна сторінка */
+
+main {
+  width: 100%;
+  max-width: 1200px;
+  margin: auto;
+  padding: 16px;
+}
+
+/* Вітальний банер */
+
+.welcome {
+  padding: 28px 22px;
+  border-radius: var(--radius);
+  background: linear-gradient(120deg, #07347D, #1768CF);
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+.welcome::after {
+  content: "★";
+  position: absolute;
+  right: 18px;
+  bottom: -35px;
+  color: #F5C928;
+  opacity: .35;
+  font-size: 150px;
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.welcome h1 {
+  position: relative;
+  z-index: 1;
+  font-size: clamp(23px, 5vw, 34px);
+  margin: 12px 0;
+}
+
+.welcome p {
+  position: relative;
+  z-index: 1;
+  line-height: 1.5;
+}
+
+/* Пошук */
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 18px 0 25px;
+  padding: 0 15px;
+  min-height: 50px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: white;
+  color: var(--blue);
+  font-size: 24px;
+}
+
+.search input {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font-size: 15px;
+}
+
+/* Заголовки */
+
+.section {
+  margin: 28px 0;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.section-heading h2,
+.cart-section h2 {
+  margin: 0;
+  color: var(--blue-dark);
+  font-size: 21px;
+}
+
+.section-heading span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* Категорії */
+
+.categories {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.category {
+  min-width: 0;
+  min-height: 100px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 5px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: white;
+  color: var(--blue-dark);
+  text-align: center;
+  text-decoration: none;
+  transition: .2s;
+}
+
+.category:active {
+  transform: scale(.97);
+}
+
+.category .emoji {
+  font-size: 30px;
+}
+
+.category span:last-child {
+  font-size: 12px;
+  font-weight: bold;
+}
+
+/* Товари */
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.product {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: white;
+  padding: 10px;
+}
+
+.product img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  border-radius: 9px;
+  background: #f7f8fa;
+}
+
+.product h3 {
+  min-height: 38px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.product .price {
+  color: var(--blue-dark);
+  font-size: 17px;
+  font-weight: bold;
+}
+
+.product button {
+  width: 100%;
+  padding: 11px 6px;
+  border: none;
+  border-radius: 9px;
+  background: var(--gold);
+  color: #26344A;
+  font-weight: bold;
+}
+
+/* Кошик */
+
+.cart-section {
+  margin: 30px 0;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: white;
+}
+
+#cartItems {
+  margin: 16px 0;
+  color: var(--muted);
+}
+
+#cartTotal {
+  color: var(--blue-dark);
+  font-size: 19px;
+  font-weight: bold;
+}
+
+.main-button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+  background: var(--blue);
+  color: white;
+  font-weight: bold;
+}
+
+/* Завантаження */
+
+.loading {
+  color: var(--muted);
+  padding: 12px;
+}
+
+/* Нижня частина */
+
+footer {
+  padding: 26px 18px;
+  background: var(--blue-dark);
+  color: white;
+  text-align: center;
+  line-height: 1.8;
+}
+
+footer strong {
+  color: var(--gold);
+  font-size: 22px;
+}
+
+footer a {
+  color: var(--gold);
+}
+
+/* Великі екрани */
+
+@media (min-width: 650px) {
+  main {
+    padding: 25px;
+  }
+
+  .categories {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .products {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
