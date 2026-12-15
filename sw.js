@@ -52,3 +52,10 @@ self.addEventListener("fetch", (event) => {
       })
   );
 });
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .then(() => console.log("Kultmag PWA запущено"))
+      .catch((error) => console.error("Помилка PWA:", error));
+  });
+}
