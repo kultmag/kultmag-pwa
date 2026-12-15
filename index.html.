@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07347D">
+  <meta name="description" content="Kultmag — покупки, які надихають!">
+  <title>Kultmag — покупки, які надихають!</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+
+<header class="header">
+  <a class="logo" href="/">KULTMAG</a>
+  <div class="header-actions">
+    <button id="favoriteButton" aria-label="Обране">♡</button>
+    <button id="cartButton" aria-label="Кошик">
+      🛒 <span id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <section class="welcome">
+    <p class="eyebrow">ІНТЕРНЕТ-МАГАЗИН</p>
+    <h1>Покупки, які надихають!</h1>
+    <p>Знаходьте все необхідне в одному місці.</p>
+  </section>
+
+  <label class="search">
+    <span>⌕</span>
+    <input id="searchInput" type="search"
+      placeholder="Який товар шукаєте?">
+  </label>
+
+  <section class="section">
+    <div class="section-heading">
+      <h2>Категорії</h2>
+      <span>Увесь асортимент</span>
+    </div>
+    <div id="categories" class="categories">
+      <p class="loading">Завантаження категорій...</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-heading">
+      <h2>Каталог товарів</h2>
+      <span id="productCount"></span>
+    </div>
+    <div id="products" class="products">
+      <p class="loading">Завантаження товарів...</p>
+    </div>
+  </section>
+
+  <section id="cart" class="cart-section">
+    <h2>Ваш кошик</h2>
+    <div id="cartItems">Кошик поки порожній</div>
+    <p id="cartTotal">Разом: 0 грн</p>
+    <button id="checkoutButton" class="main-button">
+      Оформити замовлення
+    </button>
+  </section>
+</main>
+
+<footer>
+  <strong>KULTMAG</strong>
+  <p>Покупки, які надихають!</p>
+  <p>Щодня з 8:00 до 17:00</p>
+  <a href="https://kultmag.torgo.com.ua/">
+    Перейти до основного магазину
+  </a>
+</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>
