@@ -1,0 +1,205 @@
+
+/* KULTMAG — логіка мобільного застосунку */
+
+"use strict";
+
+// Дані магазину надалі отримуватимемо із захищеного
+// підключення до Torgo API.
+let categories = [];
+let products = [];
+let cart = [];
+let searchText = "";
+let selectedCategory = null;
+
+// Елементи сторінки
+const categoriesElement = document.getElementById("categories");
+const productsElement = document.getElementById("products");
+const searchInput = document.getElementById("searchInput");
+const cartItemsElement = document.getElementById("cartItems");
+const cartCountElement = document.getElementById("cartCount");
+const cartTotalElement = document.getElementById("cartTotal");
+const productCountElement = document.getElementById("productCount");
+
+// Повідомлення про стан каталогу
+function showCatalogMessage(message) {
+  if (categoriesElement) {
+    categoriesElement.innerHTML =
+      `<p class="loading">${message}</p>`;
+  }
+
+  if (productsElement) {
+    productsElement.innerHTML =
+      `<p class="loading">${message}</p>`;
+  }
+}
+
+// Відображення категорій
+function renderCategories() {
+  if (!categoriesElement) return;
+
+  if (!categories.length) {
+    categoriesElement.innerHTML =
+      '<p class="loading">Категорії з’являться після підключення Torgo.</p>';
+    return;
+  }
+
+  categoriesElement.innerHTML = categories.map(category => `
+    <button class="category"
+      type="button"
+      data-category="${escapeHTML(category.id)}">
+      <span class="emoji">▦</span>
+      <span>${escapeHTML(category.name)}</span>
+    </button>
+  `).join("");
+
+  categoriesElement.querySelectorAll("[data-category]")
+    .forEach(button => {
+      button.addEventListener("click", () => {
+        selectedCategory = button.dataset.category;
+        renderProducts();
+      });
+    });
+}
+
+// Безпечне відображення тексту
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[char]);
+}
+
+// Відображення товарів
+function renderProducts() {
+  if (!productsElement) return;
+
+  const filtered = products.filter(product => {
+    const matchesSearch = product.name
+      .toLowerCase()
+      .includes(searchText.toLowerCase());
+
+    const matchesCategory =
+      !selectedCategory ||
+      String(product.categoryId) === String(selectedCategory);
+
+    return matchesSearch && matchesCategory;
+  });
+
+  if (productCountElement) {
+    productCountElement.textContent =
+      `Знайдено: ${filtered.length}`;
+  }
+
+  if (!filtered.length) {
+    productsElement.innerHTML =
+      '<p class="loading">Товари з’являться після підключення каталогу Torgo.</p>';
+    return;
+  }
+
+  productsElement.innerHTML = filtered.map(product => `
+    <article class="product">
+      ${product.image
+        ? `<img src="${escapeHTML(product.image)}" alt="${escapeHTML(product.name)}">`
+        : `<div class="product-image">Фото товару</div>`}
+      <h3>${escapeHTML(product.name)}</h3>
+      <p class="price">${Number(product.price).toFixed(2)} грн</p>
+      <button type="button" data-add="${escapeHTML(product.id)}">
+        До кошика
+      </button>
+    </article>
+  `).join("");
+
+  productsElement.querySelectorAll("[data-add]")
+    .forEach(button => {
+      button.addEventListener("click", () => {
+        addToCart(button.dataset.add);
+      });
+    });
+}
+
+// Пошук товарів
+if (searchInput) {
+  searchInput.addEventListener("input", event => {
+    searchText = event.target.value.trim();
+    renderProducts();
+  });
+}
+
+// Додавання товару до кошика
+function addToCart(productId) {
+  const product = products.find(
+    item => String(item.id) === String(productId)
+  );
+
+  if (!product) return;
+
+  cart.push(product);
+  renderCart();
+}
+
+// Відображення кошика
+function renderCart() {
+  if (!cartItemsElement) return;
+
+  if (!cart.length) {
+    cartItemsElement.textContent = "Кошик поки порожній";
+  } else {
+    cartItemsElement.innerHTML = cart.map((product, index) => `
+      <p>
+        ${escapeHTML(product.name)}
+        — ${Number(product.price).toFixed(2)} грн
+        <button type="button" data-remove="${index}">
+          Видалити
+        </button>
+      </p>
+    `).join("");
+  }
+
+  const total = cart.reduce(
+    (sum, product) => sum + Number(product.price || 0), 0
+  );
+
+  if (cartCountElement) {
+    cartCountElement.textContent = cart.length;
+  }
+
+  if (cartTotalElement) {
+    cartTotalElement.textContent =
+      `Разом: ${total.toFixed(2)} грн`;
+  }
+
+  cartItemsElement.querySelectorAll("[data-remove]")
+    .forEach(button => {
+      button.addEventListener("click", () => {
+        cart.splice(Number(button.dataset.remove), 1);
+        renderCart();
+      });
+    });
+}
+
+// Перехід до кошика
+document.getElementById("cartButton")
+  ?.addEventListener("click", () => {
+    document.getElementById("cart")
+      ?.scrollIntoView({ behavior: "smooth" });
+  });
+
+// Кнопка оформлення замовлення
+document.getElementById("checkoutButton")
+  ?.addEventListener("click", () => {
+    if (!cart.length) {
+      alert("Ваш кошик поки порожній.");
+      return;
+    }
+
+    alert(
+      "Кошик готовий. Підключення оформлення замовлення через Torgo буде наступним етапом."
+    );
+  });
+
+// Початковий стан
+showCatalogMessage("Очікуємо підключення каталогу Kultmag...");
+renderCart();
